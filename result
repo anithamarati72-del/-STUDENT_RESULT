@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Result Website</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5fa;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            max-width: 700px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        h1 {
+            color: #183153;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 12px;
+        }
+
+        th {
+            background: #dce8f7;
+        }
+
+        .pass {
+            color: green;
+            font-weight: bold;
+        }
+
+        .fail {
+            color: red;
+            font-weight: bold;
+        }
+
+        button {
+            padding: 12px 20px;
+            margin: 15px 5px;
+            background: green;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        input {
+            width: 85%;
+            padding: 7px;
+        }
+
+        @media print {
+            button {
+                display: none;
+            }
+            body {
+                background: white;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Student Examination Results</h1>
+
+    <p>Student Name: <input value="Student Name"></p>
+    <p>Roll Number: <input value="12345"></p>
+
+    <table>
+        <tr>
+            <th>Subject Name</th>
+            <th>Marks</th>
+            <th>Grade</th>
+            <th>Status</th>
+        </tr>
+
+        <tbody id="result"></tbody>
+    </table>
+
+    <h2>Total Marks: <span id="total">0</span> / 500</h2>
+
+    <h2>Percentage: <span id="percentage">0</span>%</h2>
+
+    <h2>Failed Subjects</h2>
+
+    <p id="failed" class="fail"></p>
+
+    <button onclick="calculate()">Calculate Result</button>
+
+    <button onclick="downloadPDF()">Download PDF</button>
+
+</div>
+
+<script>
+
+    let subjects = [
+        {name: "Subject 1", marks: 72},
+        {name: "Subject 2", marks: 28},
+        {name: "Subject 3", marks: 65},
+        {name: "Subject 4", marks: 81},
+        {name: "Subject 5", marks: 30}
+    ];
+
+    function calculate() {
+
+        let total = 0;
+        let failed = "";
+
+        let output = "";
+
+        subjects.forEach(function(subject) {
+
+            let marks = subject.marks;
+
+            total += marks;
+
+            let grade;
+            let status;
+
+            if (marks < 35) {
+                grade = "F";
+                status = "FAIL";
+
+                failed += subject.name + ", ";
+
+            } else if (marks >= 90) {
+                grade = "A+";
+                status = "PASS";
+
+            } else if (marks >= 80) {
+                grade = "A";
+                status = "PASS";
+
+            } else if (marks >= 70) {
+                grade = "B+";
+                status = "PASS";
+
+            } else if (marks >= 60) {
+                grade = "B";
+                status = "PASS";
+
+            } else if (marks >= 50) {
+                grade = "C";
+                status = "PASS";
+
+            } else {
+                grade = "D";
+                status = "PASS";
+            }
+
+            let color = status === "PASS" ? "pass" : "fail";
+
+            output += `
+                <tr>
+                    <td>${subject.name}</td>
+                    <td>${marks}</td>
+                    <td>${grade}</td>
+                    <td class="${color}">${status}</td>
+                </tr>
+            `;
+        });
+
+        document.getElementById("result").innerHTML = output;
+
+        document.getElementById("total").innerHTML = total;
+
+        let percentage = total / 5;
+
+        document.getElementById("percentage").innerHTML =
+            percentage.toFixed(2);
+
+        document.getElementById("failed").innerHTML =
+            failed === "" ? "No failed subjects" : failed;
+    }
+
+    function downloadPDF() {
+        calculate();
+        window.print();
+    }
+
+    calculate();
+
+</script>
+
+</body>
+</html>
